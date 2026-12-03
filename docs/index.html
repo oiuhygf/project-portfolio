@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; img-src 'self' data: blob:; base-uri 'self'; form-action 'self'">
+<meta name="color-scheme" content="light">
+<title>محفظة المشاريع | لوحة متابعة</title>
+<style>
+:root{--ink:#172c3c;--muted:#627481;--line:#d9e2e5;--paper:#f5f8f7;--card:#fff;--teal:#187c78;--teal-dark:#12635f;--teal-soft:#e8f4f2;--gold:#b58535;--gold-soft:#f8f1e4;--red:#a44343;--red-soft:#fbefed;--blue:#4f7fa0;--shadow:0 5px 20px rgba(28,54,66,.055);--radius:15px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:26px 30px 46px}.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:22px}.eyebrow{color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.02em}.title{margin:5px 0 4px;font-size:30px;line-height:1.25;letter-spacing:-.4px}.subtitle{margin:0;color:var(--muted);font-size:13px}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 13px;font-weight:650;transition:.15s ease}.btn:hover{border-color:#a9c2c4;background:#fbfdfc}.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}.btn.primary:hover{background:var(--teal-dark)}.btn.small{padding:6px 10px;font-size:12px}.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8abfbb;outline-offset:2px}.saved{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:9px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:12px}.saved-dot{width:7px;height:7px;border-radius:50%;background:var(--teal)}.notice{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border:1px solid #ead8b7;background:#fffaf0;color:#604c2d;border-radius:12px;margin-bottom:18px;font-size:12px}.notice strong{white-space:nowrap}.section{margin-top:23px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 2px 11px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.1px}.section-head p{margin:2px 0 0;color:var(--muted);font-size:12px}.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.kpi{padding:15px 16px 14px;min-height:122px;position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--teal)}.kpi:nth-child(2):before,.kpi:nth-child(3):before{background:var(--blue)}.kpi:nth-child(5):before{background:var(--gold)}.kpi:nth-child(6):before{background:var(--red)}.kpi-label{color:var(--muted);font-size:12px;font-weight:650;min-height:20px}.kpi-value{font-size:21px;font-weight:760;letter-spacing:-.35px;margin:8px 0 3px;line-height:1.25;overflow-wrap:anywhere}.kpi-sub{color:var(--muted);font-size:11px}.kpi-sub strong{color:var(--ink);font-weight:700}.filter-card{padding:13px 15px;display:grid;grid-template-columns:minmax(170px,1.1fr) minmax(140px,.8fr) minmax(145px,.8fr) minmax(260px,1.5fr) auto;gap:12px;align-items:end}.control label{display:block;margin:0 0 5px;color:var(--muted);font-size:11px;font-weight:700}.control input,.control select,.field input{width:100%;height:39px;border:1px solid #cad6d9;border-radius:9px;background:#fff;padding:7px 10px;color:var(--ink)}.control input::placeholder{color:#98a6ad}.range-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}.filter-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:9px 3px 0}.filter-count{font-size:12px;color:var(--muted)}.filter-help{font-size:11px;color:var(--muted)}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.chart-card{padding:15px 16px;min-width:0;overflow:hidden}.chart-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.chart-title h3{font-size:14px;margin:0}.chart-title p{color:var(--muted);font-size:11px;margin:2px 0 0}.chart-meta{color:var(--muted);font-size:11px;white-space:nowrap}.chart-area{margin-top:12px;overflow:auto;max-height:410px;scrollbar-width:thin}.chart-area svg{display:block;width:100%;min-width:500px;height:auto}.axis-label{fill:#72838c;font:11px "Segoe UI",Tahoma,Arial,sans-serif}.row-label{fill:#273d4b;font:11px "Segoe UI",Tahoma,Arial,sans-serif}.value-label{fill:#536874;font:10px "Segoe UI",Tahoma,Arial,sans-serif}.chart-empty{display:grid;place-content:center;text-align:center;min-height:220px;padding:25px;color:var(--muted);font-size:13px;background:#fafcfc;border:1px dashed var(--line);border-radius:10px}.chart-empty strong{display:block;color:#465c68;font-size:14px;margin-bottom:5px}.legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:11px}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{width:9px;height:9px;border-radius:2px;background:var(--teal)}.swatch.gold{background:var(--gold)}.unavailable-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.unavailable{border:1px dashed #d4dddf;background:#fafcfc;border-radius:11px;padding:14px}.unavailable strong{display:block;font-size:12px;margin-bottom:4px}.unavailable span{font-size:11px;color:var(--muted)}.data-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:13px}.quality-card,.detail-card{padding:16px}.quality-list{display:grid;gap:10px}.quality-row{display:grid;grid-template-columns:minmax(135px,.7fr) minmax(120px,1.5fr) 54px;align-items:center;gap:10px}.quality-name{font-size:12px}.quality-track{height:8px;background:#edf1f2;border-radius:9px;overflow:hidden}.quality-fill{height:100%;background:var(--teal);border-radius:9px;min-width:0}.quality-count{text-align:left;color:var(--muted);font-size:11px;white-space:nowrap}.quality-foot{border-top:1px solid var(--line);padding-top:10px;margin-top:13px;color:var(--muted);font-size:11px}.detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.detail-name{margin:2px 0 0;font-size:16px}.detail-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;background:var(--red-soft);color:#8f3838;font-size:11px;font-weight:700;white-space:nowrap}.detail-tag.complete{background:var(--teal-soft);color:var(--teal-dark)}.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.detail-item{padding:9px 10px;border-radius:9px;background:#f7f9f9;min-width:0}.detail-item span{display:block;font-size:10px;color:var(--muted);margin-bottom:3px}.detail-item strong{display:block;font-size:12px;overflow-wrap:anywhere}.missing-title{margin:12px 0 5px;font-size:11px;font-weight:700;color:#83572b}.chips{display:flex;flex-wrap:wrap;gap:5px}.chip{display:inline-flex;border-radius:6px;padding:3px 7px;font-size:10px;background:var(--gold-soft);color:#70552b}.list-card{padding:0;overflow:hidden}.list-card details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;cursor:pointer}.list-card details>summary::-webkit-details-marker{display:none}.list-card details>summary:after{content:"＋";font-size:18px;color:var(--teal);font-weight:700}.list-card details[open]>summary:after{content:"−"}.missing-table-wrap,.table-wrap{overflow:auto}.data-table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;white-space:nowrap}.data-table th{position:sticky;top:0;z-index:2;background:#f4f7f7;color:#526671;text-align:right;font-weight:700;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 10px}.data-table td{padding:9px 10px;border-bottom:1px solid #e8edef;background:#fff}.data-table tbody tr{cursor:pointer}.data-table tbody tr:hover td{background:#f8fbfa}.data-table tbody tr.selected td{background:#edf6f4}.data-table tbody tr.incomplete td:first-child:before{content:"!";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--gold-soft);color:#8b612b;font-size:10px;font-weight:800;margin-left:7px}.sort-button{border:0;background:none;color:inherit;padding:0;font-weight:inherit;white-space:nowrap}.sort-button:hover{color:var(--teal)}.status-pill{display:inline-flex;padding:3px 7px;border-radius:6px;background:var(--gold-soft);color:#75572e;font-size:10px;font-weight:700}.status-pill.complete{background:var(--teal-soft);color:var(--teal-dark)}.formula{padding:14px 16px;margin-top:13px;background:#eff6f5;border:1px solid #d4e7e3;border-radius:12px}.formula h3{font-size:12px;margin:0 0 7px}.formula-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.formula-item{font-size:11px;color:#405963}.formula-item strong{display:block;color:#244650;margin-bottom:2px}.source-note{padding:13px 15px;margin-top:13px;font-size:11px;color:var(--muted)}.source-note summary{cursor:pointer;color:#334d59;font-weight:700}.source-note p{margin:8px 0 0}.source-note .actions{margin-top:10px}.empty-row{text-align:center;color:var(--muted);padding:25px!important}.modal-backdrop{position:fixed;inset:0;background:rgba(20,37,47,.44);z-index:10;display:none;align-items:center;justify-content:center;padding:15px}.modal-backdrop.open{display:flex}.modal{width:min(760px,100%);max-height:min(92vh,900px);overflow:auto;background:#fff;border-radius:16px;padding:19px;box-shadow:0 25px 80px rgba(14,32,42,.25)}.modal-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:14px}.modal-head h2{margin:0;font-size:18px}.modal-head p{margin:3px 0 0;color:var(--muted);font-size:11px}.icon-btn{border:1px solid var(--line);background:white;width:34px;height:34px;border-radius:9px;font-size:18px;color:var(--muted)}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field label{display:block;font-size:11px;font-weight:700;color:#526671;margin:0 0 5px}.field input[readonly]{background:#f2f6f5;color:#45615e}.field .unit{font-weight:400;color:#829098}.validation{min-height:18px;color:#a33f3f;font-size:11px;margin:8px 2px}.modal-actions{display:flex;justify-content:space-between;gap:9px;border-top:1px solid var(--line);padding-top:13px}.modal-actions .right{display:flex;gap:7px}.toast{position:fixed;bottom:18px;right:20px;z-index:20;padding:10px 14px;background:#203b49;color:white;border-radius:10px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.filter-card{grid-template-columns:repeat(3,minmax(0,1fr))}.filter-card .search-control{grid-column:span 2}.filter-card .clear-control{grid-column:3}.data-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.shell{padding:18px 13px 34px}.topbar{display:block}.actions{margin-top:13px}.title{font-size:25px}.actions .saved{order:4}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:12px;min-height:112px}.kpi-value{font-size:17px}.filter-card{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.filter-card .search-control{grid-column:1/-1}.filter-card .clear-control{grid-column:1/-1}.filter-card .clear-control .btn{width:100%}.charts{grid-template-columns:1fr}.chart-card{padding:13px}.unavailable-grid{grid-template-columns:1fr}.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quality-row{grid-template-columns:120px minmax(50px,1fr) 50px;gap:7px}.section{margin-top:19px}.section-head{align-items:flex-start}.formula-list{grid-template-columns:1fr}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.modal{padding:15px}.filter-foot{align-items:flex-start;flex-direction:column;gap:3px}}
+@media(max-width:390px){.kpis{grid-template-columns:1fr 1fr}.kpi-value{font-size:15px}.form-grid{grid-template-columns:1fr}.actions .btn{padding:8px 9px;font-size:12px}.quality-row{grid-template-columns:105px minmax(40px,1fr) 45px}}
+@media print{body{background:#fff;font-size:10px}.shell{max-width:none;padding:0}.topbar .actions,.filter-card,.filter-foot,.formula~.source-note .actions,.btn{display:none!important}.topbar{margin-bottom:10px}.title{font-size:22px}.notice{margin:8px 0;padding:7px}.kpis{grid-template-columns:repeat(3,1fr);gap:6px}.kpi{min-height:78px;padding:8px;box-shadow:none}.kpi-value{font-size:15px;margin:4px 0}.charts{grid-template-columns:repeat(2,1fr);gap:7px}.card{box-shadow:none;break-inside:avoid}.chart-card,.quality-card,.detail-card{padding:8px}.chart-area{max-height:none}.chart-area svg{min-width:0}.data-grid{grid-template-columns:1fr 1fr;gap:7px}.list-card details:not([open])>*:not(summary){display:block}.missing-table-wrap,.table-wrap{overflow:visible}.data-table{font-size:8px}.data-table th,.data-table td{padding:4px}.data-table th{position:static}.formula,.source-note{padding:8px;margin-top:7px}.section{margin-top:12px}a{color:inherit;text-decoration:none}}
+</style>
+<style>
+@keyframes section-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mark-enter{from{opacity:.45;transform:scaleX(.94)}to{opacity:1;transform:scaleX(1)}}
+.shell>.section{animation:section-enter .42s cubic-bezier(.2,.7,.2,1) both}
+.shell>.section:nth-of-type(2){animation-delay:.04s}.shell>.section:nth-of-type(3){animation-delay:.08s}.shell>.section:nth-of-type(4){animation-delay:.12s}.shell>.section:nth-of-type(5){animation-delay:.16s}.shell>.section:nth-of-type(6){animation-delay:.20s}.shell>.section:nth-of-type(7){animation-delay:.24s}
+.kpi,.chart-card{transition:transform .18s ease,box-shadow .18s ease}.kpi:hover,.chart-card:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(28,54,66,.09)}
+.chart-area svg rect{transform-box:fill-box;transform-origin:left center;animation:mark-enter .38s ease-out both}
+.detail-item{transition:background-color .16s ease,transform .16s ease}.detail-item:hover{transform:translateY(-1px);background:#f0f6f5}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style>
+:root[data-theme="dark"]{color-scheme:dark;--ink:#e7eef1;--muted:#adbdc4;--line:#354850;--paper:#111b20;--card:#1a282f;--teal:#62c2b8;--teal-dark:#98ddd5;--teal-soft:#203b3c;--gold:#d8ac5c;--gold-soft:#41361f;--red:#f09a92;--red-soft:#432b2c;--blue:#86b5d4;--shadow:0 5px 20px rgba(0,0,0,.24)}
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] .saved,:root[data-theme="dark"] .control input,:root[data-theme="dark"] .control select,:root[data-theme="dark"] .field input,:root[data-theme="dark"] .icon-btn{background:#223239;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .btn.primary{background:#176f6a;border-color:#176f6a;color:#fff}:root[data-theme="dark"] .btn:hover{background:#2b3e46;border-color:#57717b}:root[data-theme="dark"] .btn.primary:hover{background:#208b84}
+:root[data-theme="dark"] .notice{background:#352e20;border-color:#5c4b2d;color:#f0d9a8}:root[data-theme="dark"] .saved-dot{background:var(--teal)}
+:root[data-theme="dark"] .chart-empty,:root[data-theme="dark"] .unavailable{background:#1d2b32;border-color:var(--line);color:var(--muted)}:root[data-theme="dark"] .chart-empty strong{color:var(--ink)}
+:root[data-theme="dark"] .axis-label{fill:#aabcc4}:root[data-theme="dark"] .row-label{fill:#e0e9ec}:root[data-theme="dark"] .value-label{fill:#c2d0d5}:root[data-theme="dark"] .chart-area svg line{stroke:#3a4b53!important}:root[data-theme="dark"] .chart-area svg rect[fill="#187c78"]{fill:#4ab4aa!important}:root[data-theme="dark"] .chart-area svg rect[fill="#b58535"]{fill:#d3a54f!important}
+:root[data-theme="dark"] .quality-track{background:#2d3b42}:root[data-theme="dark"] .detail-item{background:#223239}:root[data-theme="dark"] .detail-item:hover{background:#2b4145}:root[data-theme="dark"] .detail-tag{background:#432b2c;color:#ffb7af}:root[data-theme="dark"] .detail-tag.complete{background:var(--teal-soft);color:#a9e8df}
+:root[data-theme="dark"] .data-table th{background:#23343b;color:#d6e1e5;border-color:var(--line)}:root[data-theme="dark"] .data-table td{background:var(--card);border-color:#2e4048}:root[data-theme="dark"] .data-table tbody tr:hover td{background:#22353c}:root[data-theme="dark"] .data-table tbody tr.selected td{background:#203a3a}:root[data-theme="dark"] .data-table tbody tr.incomplete td:first-child:before{background:var(--gold-soft);color:#f0d398}:root[data-theme="dark"] .status-pill{background:var(--gold-soft);color:#f1d79e}:root[data-theme="dark"] .status-pill.complete{background:var(--teal-soft);color:#a9e8df}:root[data-theme="dark"] .chip{background:var(--gold-soft);color:#f1d79e}
+:root[data-theme="dark"] .formula{background:#1d3335;border-color:#315051}:root[data-theme="dark"] .formula-item{color:#c5d7d9}:root[data-theme="dark"] .formula-item strong{color:#e5f1f1}:root[data-theme="dark"] .source-note{color:var(--muted)}:root[data-theme="dark"] .source-note summary{color:#dbe7ea}
+:root[data-theme="dark"] .modal{background:var(--card);color:var(--ink);border:1px solid var(--line)}:root[data-theme="dark"] .field label{color:#c6d4d9}:root[data-theme="dark"] .field input[readonly]{background:#26383e;color:#c1d5d5}:root[data-theme="dark"] .field .unit{color:#9fb2b9}:root[data-theme="dark"] .control input::placeholder{color:#99aab1}
+@media print{:root[data-theme="dark"]{color-scheme:light;--ink:#172c3c;--muted:#627481;--line:#d9e2e5;--paper:#fff;--card:#fff;--teal:#187c78;--teal-dark:#12635f;--teal-soft:#e8f4f2;--gold:#b58535;--gold-soft:#f8f1e4;--red:#a44343;--red-soft:#fbefed;--blue:#4f7fa0;--shadow:none}:root[data-theme="dark"] .data-table th{background:#f4f7f7;color:#526671}:root[data-theme="dark"] .data-table td{background:#fff;color:#172c3c}:root[data-theme="dark"] .detail-item,:root[data-theme="dark"] .chart-empty,:root[data-theme="dark"] .unavailable{background:#fff;color:#627481}:root[data-theme="dark"] .formula{background:#eff6f5;border-color:#d4e7e3}:root[data-theme="dark"] .formula-item,:root[data-theme="dark"] .source-note{color:#627481}}
+</style>
+<style>
+@media print{
+  .shell>*{display:none!important}
+  .shell>section[aria-labelledby="tableHeading"]{display:block!important;margin:0;padding:0}
+  .shell>section[aria-labelledby="tableHeading"] .section-head p,
+  .shell>section[aria-labelledby="tableHeading"]>.filter-help{display:none!important}
+  .shell>section[aria-labelledby="tableHeading"] .table-wrap{overflow:visible;border:0;box-shadow:none}
+  .shell>section[aria-labelledby="tableHeading"] .data-table{width:100%;font-size:9px}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">إدارة المشاريع والعقود</div>
+      <h1 class="title">محفظة المشاريع</h1>
+      <p class="subtitle">متابعة العقود والمساحات والتكلفة وجودة البيانات</p>
+    </div>
+    <div class="actions">
+      <span class="saved" id="saveStatus"><i class="saved-dot"></i><span>حفظ تلقائي</span></span>
+      <button class="btn primary" id="addBtn" type="button">＋ مشروع جديد</button>
+      <button class="btn" id="backupBtn" type="button">تنزيل نسخة احتياطية</button>
+      <button class="btn" id="importBtn" type="button">استيراد نسخة</button>
+      <button class="btn" id="themeToggle" type="button" aria-pressed="false">الوضع الليلي ☾</button>
+      <button class="btn" id="printBtn" type="button">طباعة</button>
+      <button class="btn" id="logoutBtn" type="button" hidden>تسجيل الخروج</button>
+      <input class="sr-only" id="importFile" type="file" accept="application/json,.json">
+    </div>
+  </header>
+
+  <div class="notice" role="note"><strong>حفظ محلي</strong><span>تُحفظ الإضافات والتعديلات تلقائيًا في تخزين المتصفح على هذا الجهاز. استخدم النسخة الاحتياطية لنقل البيانات إلى متصفح أو جهاز آخر.</span></div>
+
+  <section class="section" aria-labelledby="kpiHeading">
+    <div class="section-head"><div><h2 id="kpiHeading">مؤشرات المحفظة</h2><p>الأعداد بجانب المؤشرات توضح السجلات الداخلة في كل حساب</p></div></div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="section" aria-labelledby="filterHeading">
+    <div class="section-head"><div><h2 id="filterHeading">تصفية المشاريع</h2><p>تتحدث المؤشرات والرسوم والجدول والتفاصيل معًا</p></div></div>
+    <div class="card filter-card">
+      <div class="control search-control"><label for="search">بحث بالاسم أو الرقم</label><input id="search" type="search" placeholder="اكتب اسم المشروع أو رقمه" autocomplete="off"></div>
+      <div class="control"><label for="floorFilter">عدد الطوابق</label><select id="floorFilter"><option value="">كل الأعداد</option></select></div>
+      <div class="control"><label for="completeFilter">اكتمال البيانات</label><select id="completeFilter"><option value="">كل السجلات</option><option value="complete">مكتمل الحقول</option><option value="incomplete">بيانات ناقصة</option></select></div>
+      <div class="control"><label>نطاق قيمة العقد الكلية · د.ع</label><div class="range-controls"><input id="contractMin" type="number" min="0" placeholder="من دون حد أدنى" aria-label="الحد الأدنى لقيمة العقد الكلية"><input id="contractMax" type="number" min="0" placeholder="من دون حد أعلى" aria-label="الحد الأعلى لقيمة العقد الكلية"></div></div>
+      <div class="clear-control"><button class="btn" id="clearFilters" type="button">مسح الفلاتر</button></div>
+    </div>
+    <div class="filter-foot"><span class="filter-count" id="filterCount" aria-live="polite"></span><span class="filter-help">يعتمد النطاق على قيمة العقد الكلية، شاملة الكشف الإضافي إن وُجد.</span></div>
+  </section>
+
+  <section class="section" aria-labelledby="chartsHeading">
+    <div class="section-head"><div><h2 id="chartsHeading">تحليل المشاريع</h2><p>الرسوم تعتمد على السجلات الظاهرة بعد التصفية</p></div></div>
+    <div class="charts">
+      <article class="card chart-card"><div class="chart-title"><div><h3>ترتيب المشاريع حسب قيمة العقد</h3><p>تنازليًا · د.ع · العقود المسجلة فقط</p></div><span class="chart-meta" id="contractChartMeta"></span></div><div class="chart-area" id="contractChart"></div></article>
+      <article class="card chart-card"><div class="chart-title"><div><h3>كلفة المتر المربع</h3><p>قيمة العقد ÷ مساحة البناء · د.ع/م²</p></div><span class="chart-meta" id="sqmChartMeta"></span></div><div class="chart-area" id="sqmChart"></div></article>
+      <article class="card chart-card"><div class="chart-title"><div><h3>المشاريع حسب عدد الطوابق</h3><p>عدد المشاريع ذات الطوابق المسجلة</p></div><span class="chart-meta" id="floorChartMeta"></span></div><div class="chart-area" id="floorChart"></div></article>
+      <article class="card chart-card"><div class="chart-title"><div><h3>مساحة الأرض ومساحة البناء</h3><p>مقارنة المشاريع التي تتوفر لها المساحتان · م²</p></div><span class="chart-meta" id="areaChartMeta"></span></div><div class="chart-area" id="areaChart"></div><div class="legend"><span><i class="swatch"></i>مساحة الأرض</span><span><i class="swatch gold"></i>مساحة البناء</span></div></article>
+    </div>
+    <div class="unavailable-grid">
+      <div class="unavailable"><strong>نسبة الإنجاز</strong><span id="progressUnavailable"></span></div>
+      <div class="unavailable"><strong>الأرباح</strong><span id="profitUnavailable"></span></div>
+      <div class="unavailable"><strong>نسبة الأرباح</strong><span id="marginUnavailable"></span></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="qualityHeading">
+    <div class="section-head"><div><h2 id="qualityHeading">اكتمال البيانات وتفاصيل المشروع</h2><p>نسب الاكتمال محسوبة على المشاريع الظاهرة حاليًا</p></div></div>
+    <div class="data-grid">
+      <article class="card quality-card"><div class="quality-list" id="qualityList"></div><div class="quality-foot" id="qualitySummary"></div></article>
+      <article class="card detail-card" id="projectDetail" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="missingHeading">
+    <div class="section-head"><div><h2 id="missingHeading">المشاريع ذات البيانات الناقصة</h2><p>القائمة تتبع الفلاتر الحالية وتعرض الحقول المفقودة لكل مشروع</p></div></div>
+    <div class="card list-card"><details id="missingDetails"><summary><span id="missingSummary">عرض قائمة المشاريع</span></summary><div class="missing-table-wrap"><table class="data-table"><thead><tr><th>رقم المشروع</th><th>اسم المشروع</th><th>عدد الحقول الناقصة</th><th>الحقول الناقصة</th></tr></thead><tbody id="missingRows"></tbody></table></div></details></div>
+  </section>
+
+<section class="section" aria-labelledby="tableHeading">
+    <div class="section-head"><div><h2 id="tableHeading">سجل المشاريع</h2><p>انقر مرة لعرض التفاصيل، وانقر مرتين على المشروع لفتحه وتعديله. اضغط عنوان العمود لترتيب السجل.</p></div><div class="actions"><button class="btn small" id="exportProjectsBtn" type="button">تصدير سجل المشاريع Excel</button><span class="chart-meta" id="tableMeta"></span></div></div>
+    <div class="card table-wrap"><table class="data-table" id="projectTable"><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+    <p class="filter-help" style="margin:8px 4px 0">قيمة العقد الكلية تشمل قيمة العقد الأساسية والكشف الإضافي إن وُجد.</p>
+  </section>
+
+  <section class="section formula" aria-label="معادلات الحساب"><h3>معادلات المؤشرات</h3><div class="formula-list"><div class="formula-item"><strong>نسبة الإنجاز</strong>تكلفة الإنشاء ÷ (قيمة العقد الأساسية + الكشف الإضافي) × 100٪</div><div class="formula-item"><strong>الأرباح</strong>قيمة العقد + الكشف الإضافي − تكلفة الإنشاء</div><div class="formula-item"><strong>نسبة الأرباح</strong>الأرباح ÷ (قيمة العقد + الكشف الإضافي)</div><div class="formula-item"><strong>كلفة المتر المربع</strong>قيمة العقد ÷ مساحة البناء</div></div></section>
+
+  <details class="card source-note"><summary>عن المصدر والتنظيف والتسوية</summary><p id="sourceDescription"></p><p id="reconciliation"></p><div class="actions"><button class="btn small" type="button" id="sourceDownload">تنزيل لقطة المصدر الأصلي</button></div></details>
+</main>
+
+<div class="modal-backdrop" id="editorBackdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><div class="modal-head"><div><h2 id="editorTitle">مشروع جديد</h2><p>اترك الحقول غير المتوفرة فارغة. الأرباح ونسبتها تُحسبان عند توفر المدخلات.</p></div><button class="icon-btn" id="closeEditor" type="button" aria-label="إغلاق">×</button></div><form id="projectForm" novalidate><div class="form-grid" id="formFields"></div><div class="validation" id="formError" aria-live="polite"></div><div class="modal-actions"><button class="btn" id="deleteProject" type="button" hidden>حذف المشروع</button><div class="right"><button class="btn" id="cancelEditor" type="button">إلغاء</button><button class="btn primary" type="submit">حفظ المشروع</button></div></div></form></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./app-config.js"></script>
+<script>
+const INITIAL_PROJECTS = [];
+const SOURCE_SNAPSHOT = {"file":"","sheet":"","headerRow":0,"firstProjectRow":0,"lastProjectRow":0,"originalHeaders":[],"rows":[]};
+const STORAGE_KEY = 'construction-project-portfolio-v1';
+const THEME_KEY = 'construction-project-theme';
+const FIELDS = [
+  {key:'projectId',label:'رقم المشروع',type:'id',sortable:true},
+  {key:'name',label:'اسم المشروع',type:'text',sortable:true},
+  {key:'landArea',label:'مساحة الأرض',type:'area',unit:'م²',sortable:true},
+  {key:'floors',label:'عدد الطوابق',type:'count',sortable:true},
+  {key:'buildingArea',label:'مساحة البناء',type:'area',unit:'م²',sortable:true},
+  {key:'contractValue',label:'قيمة العقد',type:'money',unit:'د.ع',sortable:true},
+  {key:'constructionCost',label:'تكلفة الإنشاء',type:'money',unit:'د.ع',sortable:true},
+  {key:'progress',label:'نسبة الإنجاز',type:'percent',sortable:true,derived:true},
+  {key:'additionalDisclosure',label:'الكشف الإضافي',type:'money',unit:'د.ع',sortable:true},
+  {key:'profit',label:'الأرباح',type:'money',unit:'د.ع',sortable:true,derived:true},
+  {key:'profitMargin',label:'نسبة الأرباح',type:'percent',sortable:true,derived:true},
+  {key:'costPerSqm',label:'كلفة المتر',type:'money',unit:'د.ع/م²',sortable:true,computed:true},
+];
+const TABLE_FIELDS = FIELDS.filter(f=>f.key!=='additionalDisclosure').map(f=>{
+  if(f.key==='contractValue')return {...f,key:'totalContract',label:'قيمة العقد الكلية',derived:true};
+  if(f.key==='constructionCost')return {...f,label:'تكلفة الإنشاء الكلية'};
+  return f;
+});
+const INPUT_FIELDS = FIELDS.filter(f=>!f.computed);
+const formInputFields = INPUT_FIELDS.filter(f=>!f.derived);
+const state = {projects:[], selectedId:null, sortKey:'totalContract', sortDir:-1, editingId:null, toastTimer:null};
+const $ = id => document.getElementById(id);
+const numFormat = new Intl.NumberFormat('ar-IQ',{maximumFractionDigits:2});
+const wholeFormat = new Intl.NumberFormat('ar-IQ',{maximumFractionDigits:0});
+const percentFormat = new Intl.NumberFormat('ar-IQ',{maximumFractionDigits:1});
+const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmt(value, max=2){if(value===null||value===undefined||!Number.isFinite(Number(value)))return '—';return new Intl.NumberFormat('ar-IQ',{maximumFractionDigits:max}).format(Number(value));}
+function money(value){return value===null||value===undefined||!Number.isFinite(Number(value))?'—':`${fmt(value,0)} د.ع`;}
+function costRate(value){return value===null||value===undefined||!Number.isFinite(Number(value))?'—':`${fmt(value,0)} د.ع/م²`;}
+function area(value){return value===null||value===undefined||!Number.isFinite(Number(value))?'—':`${fmt(value,2)} م²`;}
+function pct(value){return value===null||value===undefined||!Number.isFinite(Number(value))?'—':`${percentFormat.format(Number(value))}٪`;}
+function asNumber(value){if(value===null||value===undefined||value==='')return null;const n=Number(value);return Number.isFinite(n)?n:null;}
+function cleanName(value){return String(value??'').trim().replace(/\s+/g,' ');}
+function derive(project){
+  const contract=project.contractValue, extra=project.additionalDisclosure, cost=project.constructionCost;
+  const totalContract=contract!==null&&contract!==undefined?contract+(extra??0):null;
+  const progress=totalContract!==null&&totalContract!==0&&cost!==null&&cost!==undefined?cost/totalContract*100:null;
+  const profit=contract!==null&&extra!==null&&cost!==null?contract+extra-cost:null;
+  const denominator=contract!==null&&extra!==null?contract+extra:null;
+  const profitMargin=profit!==null&&denominator!==null&&denominator!==0?profit/denominator*100:null;
+  const costPerSqm=contract!==null&&project.buildingArea!==null&&project.buildingArea!==0?contract/project.buildingArea:null;
+  return {...project,totalContract,progress,profit,profitMargin,costPerSqm};
+}
+function missingFields(project){const p=derive(project);return INPUT_FIELDS.filter(f=>p[f.key]===null||p[f.key]===undefined||p[f.key]==='').map(f=>f.key);}
+function fmtField(project,field){const p=derive(project),v=p[field.key];if(field.type==='text')return esc(v||'—');if(field.type==='percent')return pct(v);if(field.key==='costPerSqm')return costRate(v);if(field.type==='money')return money(v);if(field.type==='area')return area(v);return v===null||v===undefined?'—':fmt(v,0);}
+function initialData(){return INITIAL_PROJECTS.map(p=>({...p,name:cleanName(p.name)}));}
+function applyTheme(theme,persist=false){
+  const dark=theme==='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  const button=$('themeToggle');
+  button.textContent=dark?'الوضع النهاري ☀':'الوضع الليلي ☾';
+  button.setAttribute('aria-pressed',String(dark));
+  button.setAttribute('aria-label',dark?'التبديل إلى الوضع النهاري':'التبديل إلى الوضع الليلي');
+  if(persist){try{localStorage.setItem(THEME_KEY,dark?'dark':'light');}catch(err){}}
+}
+function initTheme(){
+  let theme='light';
+  try{
+    const saved=localStorage.getItem(THEME_KEY);
+    if(saved==='dark'||saved==='light')theme=saved;
+    else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)theme='dark';
+  }catch(err){}
+  applyTheme(theme);
+}
+function showSaved(message='تم الحفظ تلقائيًا'){ $('saveStatus').lastElementChild.textContent=message; }
+function loadData(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw){state.projects=initialData();showSaved('حفظ تلقائي');return;}const parsed=JSON.parse(raw);if(!Array.isArray(parsed.projects))throw new Error('تعذر قراءة البيانات المحفوظة');state.projects=validatedProjects(parsed.projects);showSaved('تم تحميل التعديلات المحفوظة');}catch(err){state.projects=initialData();showSaved('تعذر الوصول إلى الحفظ المحلي');$('saveStatus').title='يمكن تنزيل نسخة احتياطية للاحتفاظ بالتعديلات.';}}
+function saveData(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,projects:state.projects}));showSaved(`حُفظت التعديلات · ${new Intl.DateTimeFormat('ar-IQ',{hour:'2-digit',minute:'2-digit'}).format(new Date())}`);}catch(err){showSaved('تعذر الحفظ المحلي · نزّل نسخة احتياطية');$('saveStatus').title='من إعدادات المتصفح لا يمكن استخدام التخزين المحلي لهذا الملف.';}}
+function validatedProjects(input){
+  if(!Array.isArray(input))throw new Error('ملف النسخة لا يحتوي قائمة مشاريع.');
+  const seen=new Set();
+  const normalized=input.map((p,index)=>{
+    if(!p||typeof p!=='object')throw new Error(`بيانات المشروع ${index+1} غير صالحة.`);
+    const id=asNumber(p.projectId);if(id===null||!Number.isInteger(id)||id<=0)throw new Error(`رقم المشروع في السجل ${index+1} يجب أن يكون عددًا صحيحًا موجبًا.`);
+    if(seen.has(id))throw new Error(`رقم المشروع ${fmt(id,0)} مكرر.`);seen.add(id);
+    const name=cleanName(p.name);if(!name)throw new Error(`اسم المشروع رقم ${fmt(id,0)} مطلوب.`);
+    const n={projectId:id,name,sourceRow:Number.isInteger(p.sourceRow)?p.sourceRow:null};
+    for(const key of ['landArea','floors','buildingArea','contractValue','constructionCost','progress','additionalDisclosure']){
+      const v=asNumber(p[key]);
+      if(p[key]!==null&&p[key]!==undefined&&p[key]!==''&&v===null)throw new Error(`قيمة الحقل ${fieldLabel(key)} للمشروع ${fmt(id,0)} ليست رقمًا صالحًا.`);
+      n[key]=v;
+    }
+    for(const key of ['landArea','buildingArea'])if(n[key]!==null&&n[key]<0)throw new Error(`المساحات لا يمكن أن تكون سالبة (المشروع ${fmt(id,0)}).`);
+    if(n.floors!==null&&(!Number.isInteger(n.floors)||n.floors<0))throw new Error(`عدد الطوابق للمشروع ${fmt(id,0)} يجب أن يكون عددًا صحيحًا غير سالب.`);
+    if(n.progress!==null&&(n.progress<0||n.progress>100))throw new Error(`نسبة الإنجاز للمشروع ${fmt(id,0)} يجب أن تكون بين 0٪ و100٪.`);
+    for(const key of ['contractValue','constructionCost'])if(n[key]!==null&&n[key]<0)throw new Error(`${fieldLabel(key)} لا يمكن أن تكون سالبة.`);
+    return n;
+  });
+  return normalized;
+}
+function fieldLabel(key){return FIELDS.find(f=>f.key===key)?.label||key;}
+function filteredProjects(){
+  const query=$('search').value.trim().toLocaleLowerCase('ar');
+  const floor=$('floorFilter').value;
+  const completeness=$('completeFilter').value;
+  const min=asNumber($('contractMin').value),max=asNumber($('contractMax').value);
+  return state.projects.filter(p=>{
+    if(query&&!(`${p.projectId} ${p.name}`.toLocaleLowerCase('ar').includes(query)))return false;
+    if(floor!==''&&String(p.floors)!==floor)return false;
+    const miss=missingFields(p).length;
+    if(completeness==='complete'&&miss>0)return false;
+    if(completeness==='incomplete'&&miss===0)return false;
+    const contractTotal=derive(p).totalContract;
+    if(min!==null&&(contractTotal===null||contractTotal<min))return false;
+    if(max!==null&&(contractTotal===null||contractTotal>max))return false;
+    return true;
+  });
+}
+function totalOf(values){return values.reduce((a,b)=>a+b,0);}
+function renderKpis(items){
+  const contracts=items.filter(p=>p.contractValue!==null),builds=items.filter(p=>p.buildingArea!==null),profits=items.map(derive).filter(p=>p.profit!==null),sqm=items.filter(p=>p.contractValue!==null&&p.buildingArea!==null&&p.buildingArea!==0);
+  const contractTotal=totalOf(contracts.map(p=>p.contractValue));
+  const averageContract=contracts.length?contractTotal/contracts.length:null;
+  const buildingTotal=totalOf(builds.map(p=>p.buildingArea));
+  const weightedContract=totalOf(sqm.map(p=>p.contractValue)),weightedArea=totalOf(sqm.map(p=>p.buildingArea));
+  const weightedCost=weightedArea!==0?weightedContract/weightedArea:null;
+  const profitTotal=profits.length?totalOf(profits.map(p=>p.profit)):null;
+  const cards=[
+    ['عدد المشاريع',fmt(items.length,0),`${fmt(items.length,0)} من ${fmt(state.projects.length,0)} مشروعًا`],
+    ['مجموع العقود',contracts.length?money(contractTotal):'—',`${fmt(contracts.length,0)} من ${fmt(items.length,0)} سجل · القيم الفارغة مستثناة`],
+    ['متوسط قيمة العقد',averageContract===null?'—':money(averageContract),`${fmt(contracts.length,0)} من ${fmt(items.length,0)} عقدًا مسجلًا`],
+    ['مساحة البناء المسجلة',builds.length?area(buildingTotal):'—',`${fmt(builds.length,0)} من ${fmt(items.length,0)} مشروعًا`],
+    ['كلفة المتر المرجّحة',weightedCost===null?'—':costRate(weightedCost),`${fmt(sqm.length,0)} عقدًا ومساحة متطابقة · ${weightedArea?fmt(weightedArea,2)+' م²':'—'}`],
+    ['إجمالي الأرباح',profitTotal===null?'—':money(profitTotal),`${fmt(profits.length,0)} من ${fmt(items.length,0)} مشروعًا قابلًا للحساب`],
+  ];
+  $('kpis').innerHTML=cards.map(([label,value,sub])=>`<article class="card kpi"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-sub">${sub}</div></article>`).join('');
+  $('progressUnavailable').textContent=`غير متوفرة في ${fmt(items.filter(p=>derive(p).progress===null).length,0)} من ${fmt(items.length,0)} مشروعًا ظاهرًا.`;
+  $('profitUnavailable').textContent=profits.length?`متاحة للحساب في ${fmt(profits.length,0)} مشروعًا ظاهرًا.`:`لا يمكن حسابها حتى تتوفر قيمة العقد والكشف الإضافي وتكلفة الإنشاء.`;
+  const marginCount=items.map(derive).filter(p=>p.profitMargin!==null).length;
+  $('marginUnavailable').textContent=marginCount?`متاحة للحساب في ${fmt(marginCount,0)} مشروعًا ظاهرًا.`:`لا يمكن حسابها حتى تتوفر الأرباح ومقام غير صفري.`;
+}
+function emptyChart(message,detail=''){return `<div class="chart-empty"><div><strong>${esc(message)}</strong>${detail?`<span>${esc(detail)}</span>`:''}</div></div>`;}
+function niceMax(value){if(!value||value<=0)return 1;const pow=Math.pow(10,Math.floor(Math.log10(value)));const n=value/pow;return (n<=1?1:n<=2?2:n<=5?5:10)*pow;}
+function svgHorizontal(data,{valueOf,label='name',maxOverride=null,valueText,fill='teal',heightPer=27}={}){
+  if(!data.length)return '';
+  const width=1000,valueX=145,barLeft=165,barRight=700,nameX=990,top=8,rowH=heightPer,height=top+data.length*rowH+18,plotW=barRight-barLeft;
+  const max=maxOverride||niceMax(Math.max(...data.map(valueOf)));
+  const bars=data.map((p,i)=>{const y=top+i*rowH,w=Math.max(1,valueOf(p)/max*plotW),x=barRight-w,v=valueText(valueOf(p));const text=String(p[label]??'');return `<g><title>${esc(text)} · ${esc(v)}</title><text class="row-label" x="${nameX}" y="${y+16}" direction="rtl" unicode-bidi="plaintext" text-anchor="start">${esc(text.length>31?text.slice(0,30)+'…':text)}</text><rect x="${x.toFixed(1)}" y="${y+4}" width="${w.toFixed(1)}" height="15" rx="5" fill="${fill==='gold'?'#b58535':'#187c78'}" opacity="${i===0?'1':'.79'}"/><text class="value-label" x="${valueX}" y="${y+16}" direction="rtl" unicode-bidi="plaintext" text-anchor="start">${esc(v)}</text></g>`;}).join('');
+  const ticks=[0,.25,.5,.75,1].map(t=>{const x=barRight-t*plotW;return `<g><line x1="${x}" x2="${x}" y1="${top}" y2="${height-11}" stroke="#edf1f2"/><text class="axis-label" x="${x}" y="${height-1}" text-anchor="middle">${esc(valueText(max*t))}</text></g>`;}).join('');
+  return `<svg role="img" aria-label="${esc(data.length)} سجلات في مخطط أعمدة" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">${ticks}${bars}</svg>`;
+}
+function renderCharts(items){
+  const contract=items.filter(p=>p.contractValue!==null).sort((a,b)=>b.contractValue-a.contractValue);
+  $('contractChartMeta').textContent=`${fmt(contract.length,0)} مشروعًا`;
+  $('contractChart').innerHTML=contract.length?svgHorizontal(contract,{valueOf:p=>p.contractValue,valueText:v=>v>=1e9?`${fmt(v/1e9,1)} مليار`:v>=1e6?`${fmt(v/1e6,0)} مليون`:fmt(v,0),fill:'teal'}):emptyChart('لا توجد عقود ضمن التصفية.');
+  const sqm=items.map(derive).filter(p=>p.costPerSqm!==null).sort((a,b)=>b.costPerSqm-a.costPerSqm);
+  $('sqmChartMeta').textContent=`${fmt(sqm.length,0)} مشروعًا`;
+  $('sqmChart').innerHTML=sqm.length?svgHorizontal(sqm,{valueOf:p=>p.costPerSqm,valueText:v=>fmt(v,0),fill:'gold'}):emptyChart('لا تتوفر قيم قابلة للحساب.','يلزم وجود قيمة عقد ومساحة بناء غير صفرية.');
+  const floors=items.filter(p=>p.floors!==null),distribution=new Map();
+  floors.forEach(p=>distribution.set(p.floors,(distribution.get(p.floors)||0)+1));
+  const categories=[...distribution].sort((a,b)=>a[0]-b[0]);
+  $('floorChartMeta').textContent=`${fmt(floors.length,0)} من ${fmt(items.length,0)} مشروعًا`;
+  if(!categories.length)$('floorChart').innerHTML=emptyChart('لا تتوفر بيانات للطوابق.');
+  else{
+    const width=800,height=235,left=48,right=25,top=18,bottom=35,plotH=height-top-bottom,plotW=width-left-right,max=Math.max(...categories.map(x=>x[1])),band=plotW/categories.length,barW=Math.min(52,band*.55);
+    const bars=categories.map(([floor,count],i)=>{const x=left+i*band+(band-barW)/2,h=count/max*plotH,y=top+plotH-h;return `<g><title>${fmt(floor,0)} طوابق: ${fmt(count,0)} مشاريع</title><rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="6" fill="#187c78"/><text class="value-label" x="${x+barW/2}" y="${y-6}" text-anchor="middle">${fmt(count,0)}</text><text class="axis-label" x="${x+barW/2}" y="${height-12}" text-anchor="middle">${fmt(floor,0)} طوابق</text></g>`;}).join('');
+    $('floorChart').innerHTML=`<svg role="img" aria-label="توزيع المشاريع حسب عدد الطوابق" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg"><line x1="${left}" x2="${width-right}" y1="${top+plotH}" y2="${top+plotH}" stroke="#d9e2e5"/>${bars}</svg>`;
+  }
+  const areas=items.filter(p=>p.landArea!==null&&p.buildingArea!==null).sort((a,b)=>Math.max(b.landArea,b.buildingArea)-Math.max(a.landArea,a.buildingArea));
+  $('areaChartMeta').textContent=`${fmt(areas.length,0)} مشروعًا`;
+  if(!areas.length)$('areaChart').innerHTML=emptyChart('لا توجد مشاريع بمساحتي الأرض والبناء.');
+  else{
+    const width=1000,valueX=145,barLeft=170,barRight=700,nameX=990,top=8,rowH=35,height=top+areas.length*rowH+20,plotW=barRight-barLeft,max=niceMax(Math.max(...areas.flatMap(p=>[p.landArea,p.buildingArea])));
+    const ticks=[0,.5,1].map(t=>{const x=barRight-t*plotW;return `<g><line x1="${x}" x2="${x}" y1="${top}" y2="${height-14}" stroke="#edf1f2"/><text class="axis-label" x="${x}" y="${height-2}" text-anchor="middle">${esc(fmt(max*t,0))}</text></g>`;}).join('');
+    const bars=areas.map((p,i)=>{const y=top+i*rowH,w1=p.landArea/max*plotW,w2=p.buildingArea/max*plotW,name=p.name;return `<g><title>${esc(name)} · الأرض ${esc(fmt(p.landArea,2))} م² · البناء ${esc(fmt(p.buildingArea,2))} م²</title><text class="row-label" x="${nameX}" y="${y+19}" direction="rtl" unicode-bidi="plaintext" text-anchor="start">${esc(name.length>31?name.slice(0,30)+'…':name)}</text><rect x="${(barRight-w1).toFixed(1)}" y="${y+2}" width="${Math.max(1,w1).toFixed(1)}" height="10" rx="3" fill="#187c78"/><rect x="${(barRight-w2).toFixed(1)}" y="${y+14}" width="${Math.max(1,w2).toFixed(1)}" height="10" rx="3" fill="#b58535"/><text class="value-label" x="${valueX}" y="${y+10}" direction="rtl" unicode-bidi="plaintext" text-anchor="start">${esc(fmt(p.landArea,2))}</text><text class="value-label" x="${valueX}" y="${y+22}" direction="rtl" unicode-bidi="plaintext" text-anchor="start">${esc(fmt(p.buildingArea,2))}</text></g>`;}).join('');
+    $('areaChart').innerHTML=`<svg role="img" aria-label="مقارنة مساحة الأرض والبناء لعدد ${areas.length} من المشاريع، بالأمتار المربعة" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">${ticks}${bars}</svg>`;
+  }
+}
+function renderQuality(items){
+  const fields=INPUT_FIELDS;
+  const denominator=items.length;
+  const rows=fields.map(f=>{const available=items.filter(p=>{const v=derive(p)[f.key];return v!==null&&v!==undefined&&v!==''}).length;const ratio=denominator?available/denominator*100:0;return `<div class="quality-row"><span class="quality-name">${esc(f.label)}</span><div class="quality-track" role="progressbar" aria-label="اكتمال ${esc(f.label)}" aria-valuenow="${ratio.toFixed(0)}" aria-valuemin="0" aria-valuemax="100"><div class="quality-fill" style="width:${ratio}%"></div></div><span class="quality-count">${fmt(available,0)} / ${fmt(denominator,0)}</span></div>`;}).join('');
+  $('qualityList').innerHTML=rows||'<div class="chart-empty">لا توجد مشاريع ظاهرة بعد التصفية.</div>';
+  const complete=items.filter(p=>missingFields(p).length===0).length;
+  $('qualitySummary').textContent=denominator?`اكتملت جميع الحقول في ${fmt(complete,0)} من ${fmt(denominator,0)} مشروعًا ظاهرًا.`:'لا توجد مشاريع لعرض نسبة الاكتمال.';
+}
+function contractRank(project){const sorted=state.projects.filter(p=>p.contractValue!==null).sort((a,b)=>b.contractValue-a.contractValue||a.projectId-b.projectId);const i=sorted.findIndex(p=>p.projectId===project.projectId);return i<0?null:i+1;}
+function renderDetail(items){
+  let p=items.find(x=>x.projectId===state.selectedId);
+  if(!p&&items.length){p=items[0];state.selectedId=p.projectId;}
+  if(!p){$('projectDetail').innerHTML='<div class="chart-empty"><div><strong>لا يوجد مشروع مطابق.</strong><span>عدّل الفلاتر أو امسحها لعرض التفاصيل.</span></div></div>';return;}
+  const d=derive(p),miss=missingFields(p),allContracts=state.projects.filter(x=>x.contractValue!==null),allTotal=totalOf(allContracts.map(x=>x.contractValue));
+  const share=p.contractValue!==null&&allTotal!==0?p.contractValue/allTotal*100:null;
+  const rank=contractRank(p),complete=miss.length===0;
+  const details=[
+    ['رقم المشروع',fmt(p.projectId,0)],['اسم المشروع',esc(p.name)],['قيمة العقد الأساسية',money(p.contractValue)],['الكشف الإضافي',money(p.additionalDisclosure)],['قيمة العقد الكلية',money(d.totalContract)],['مساحة الأرض',area(p.landArea)],['مساحة البناء',area(p.buildingArea)],['تكلفة الإنشاء الكلية',money(p.constructionCost)],['كلفة المتر المربع',costRate(d.costPerSqm)],['حصة العقود المتاحة',pct(share)],['ترتيب العقد',rank===null?'—':`${fmt(rank,0)} من ${fmt(allContracts.length,0)}`],['نسبة الإنجاز',pct(d.progress)],['الأرباح',money(d.profit)],['نسبة الأرباح',pct(d.profitMargin)],['عدد الطوابق',p.floors===null?'—':fmt(p.floors,0)]
+  ];
+  $('projectDetail').innerHTML=`<div class="detail-top"><div><div class="eyebrow">تفاصيل المشروع المختار</div><h3 class="detail-name">${esc(p.name)}</h3></div><span class="detail-tag ${complete?'complete':''}">${complete?'مكتمل الحقول':`ينقصه ${fmt(miss.length,0)} حقل`}</span></div><div class="detail-grid">${details.map(([label,value])=>`<div class="detail-item"><span>${label}</span><strong>${value}</strong></div>`).join('')}</div>${miss.length?`<div class="missing-title">الحقول الناقصة</div><div class="chips">${miss.map(key=>`<span class="chip">${esc(fieldLabel(key))}</span>`).join('')}</div>`:''}<div style="margin-top:12px"><button class="btn small" type="button" data-edit="${p.projectId}">تعديل بيانات المشروع</button></div>`;
+  $('projectDetail').querySelector('[data-edit]').addEventListener('click',()=>openEditor(p.projectId));
+}
+function compareValues(a,b,key){const va=derive(a)[key],vb=derive(b)[key];if(va===null||va===undefined||va==='')return vb===null||vb===undefined||vb===''?0:1;if(vb===null||vb===undefined||vb==='')return -1;if(key==='name')return String(va).localeCompare(String(vb),'ar');return Number(va)-Number(vb);}
+function sorted(items){return [...items].sort((a,b)=>{const va=derive(a)[state.sortKey],vb=derive(b)[state.sortKey],ma=va===null||va===undefined||va==='',mb=vb===null||vb===undefined||vb==='';if(ma||mb)return ma?(mb?a.projectId-b.projectId:1):-1;const c=compareValues(a,b,state.sortKey);return c===0?a.projectId-b.projectId:c*state.sortDir;});}
+function renderTable(items){
+  $('tableHead').innerHTML=`<tr>${TABLE_FIELDS.map(f=>`<th aria-sort="${state.sortKey===f.key?(state.sortDir===1?'ascending':'descending'):'none'}"><button class="sort-button" type="button" data-sort="${f.key}">${esc(f.label)}${state.sortKey===f.key?(state.sortDir===1?' ↑':' ↓'):''}</button></th>`).join('')}<th>اكتمال البيانات</th></tr>`;
+  $('tableHead').querySelectorAll('[data-sort]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.sort;if(state.sortKey===key)state.sortDir*=-1;else{state.sortKey=key;state.sortDir=key==='name'?1:-1;}render();}));
+  const rows=sorted(items);
+  $('tableBody').innerHTML=rows.length?rows.map(p=>{const miss=missingFields(p);const selected=p.projectId===state.selectedId;return `<tr class="${miss.length?'incomplete ':''}${selected?'selected':''}" data-id="${p.projectId}" title="انقر مرتين لتعديل المشروع">${TABLE_FIELDS.map(f=>`<td>${fmtField(p,f)}</td>`).join('')}<td><span class="status-pill ${miss.length?'':'complete'}">${miss.length?`ناقص · ${fmt(miss.length,0)}`:'مكتمل'}</span></td></tr>`;}).join(''):`<tr><td class="empty-row" colspan="${TABLE_FIELDS.length+1}">لا توجد مشاريع تطابق البحث والفلاتر.</td></tr>`;
+  $('tableBody').querySelectorAll('tr[data-id]').forEach(row=>{
+    row.addEventListener('click',()=>{
+      state.selectedId=Number(row.dataset.id);
+      $('tableBody').querySelectorAll('tr[data-id]').forEach(r=>r.classList.toggle('selected',r===row));
+      renderDetail(filteredProjects());
+    });
+    row.addEventListener('dblclick',()=>{
+      state.selectedId=Number(row.dataset.id);
+      $('tableBody').querySelectorAll('tr[data-id]').forEach(r=>r.classList.toggle('selected',r===row));
+      renderDetail(filteredProjects());
+      openEditor(state.selectedId);
+    });
+  });
+  $('tableMeta').textContent=`${fmt(rows.length,0)} سجلًا ظاهرًا · ${fmt(state.projects.length,0)} إجمالًا`;
+}
+function renderMissing(items){
+  const incomplete=items.map(p=>({p,miss:missingFields(p)})).filter(x=>x.miss.length).sort((a,b)=>b.miss.length-a.miss.length||a.p.projectId-b.p.projectId);
+  $('missingSummary').textContent=`${fmt(incomplete.length,0)} من ${fmt(items.length,0)} مشروعًا لديها بيانات ناقصة`;
+  $('missingRows').innerHTML=incomplete.length?incomplete.map(({p,miss})=>`<tr data-id="${p.projectId}"><td>${fmt(p.projectId,0)}</td><td>${esc(p.name)}</td><td>${fmt(miss.length,0)}</td><td><div class="chips">${miss.map(k=>`<span class="chip">${esc(fieldLabel(k))}</span>`).join('')}</div></td></tr>`).join(''):'<tr><td class="empty-row" colspan="4">لا توجد حقول ناقصة في المشاريع الظاهرة.</td></tr>';
+  $('missingRows').querySelectorAll('tr[data-id]').forEach(row=>row.addEventListener('click',()=>{state.selectedId=Number(row.dataset.id);renderDetail(items);}));
+}
+function renderFloorOptions(){const current=$('floorFilter').value;const values=[...new Set(state.projects.map(p=>p.floors).filter(v=>v!==null))].sort((a,b)=>a-b);$('floorFilter').innerHTML='<option value="">كل الأعداد</option>'+values.map(v=>`<option value="${v}">${fmt(v,0)} طوابق</option>`).join('');$('floorFilter').value=values.includes(Number(current))?current:'';}
+function renderSourceInfo(){
+  $('sourceDescription').textContent=`المصدر: ${SOURCE_SNAPSHOT.file}، ورقة «${SOURCE_SNAPSHOT.sheet.trim()}». صف العناوين ${fmt(SOURCE_SNAPSHOT.headerRow,0)}؛ سجلات المشاريع من الصف ${fmt(SOURCE_SNAPSHOT.firstProjectRow,0)} إلى ${fmt(SOURCE_SNAPSHOT.lastProjectRow,0)}. يضم المصدر ${fmt(INITIAL_PROJECTS.length,0)} مشروعًا و${fmt(SOURCE_SNAPSHOT.originalHeaders.length,0)} حقلًا. حقول الأرقام تشمل رقم المشروع والطوابق والمبالغ، وأسماء المشاريع نصوص. كانت المساحات نصوصًا مثل 1,178m وأصبحت أرقامًا بوحدة م². جرى تنظيف المسافات الزائدة في الأسماء. لقطة القيم الأصلية محفوظة منفصلة داخل هذه الصفحة وتضم خلايا المصدر قبل التنظيف.`;
+  const src=INITIAL_PROJECTS;
+  const sum=(key)=>totalOf(src.map(p=>p[key]).filter(v=>v!==null));
+  const c=src.filter(p=>p.contractValue!==null).length,l=src.filter(p=>p.landArea!==null).length,b=src.filter(p=>p.buildingArea!==null).length;
+  $('reconciliation').textContent=`مطابقة المصدر الأصلي: ${fmt(src.length,0)} مشروعًا؛ العقود ${fmt(c,0)} قيمة مسجلة، مجموعها ${money(sum('contractValue'))}؛ مساحة الأرض ${fmt(l,0)} قيمة، مجموعها ${area(sum('landArea'))}؛ مساحة البناء ${fmt(b,0)} قيمة، مجموعها ${area(sum('buildingArea'))}. تستثني المجاميع الخلايا الفارغة. الصفوف 1–5 و31–34 وبعض الأعمدة خارج جدول البيانات بلا سجلات مشاريع، وهي فراغات تنسيق.`;
+}
+function render(){
+  renderFloorOptions();
+  const items=filteredProjects();
+  if(!items.some(p=>p.projectId===state.selectedId))state.selectedId=items[0]?.projectId??null;
+  $('filterCount').textContent=`تعرض ${fmt(items.length,0)} من ${fmt(state.projects.length,0)} مشروعًا`;
+  renderKpis(items);renderCharts(items);renderQuality(items);renderDetail(items);renderMissing(items);renderTable(items);
+}
+function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>el.classList.remove('show'),2700);}
+function inputConfig(field){if(field.key==='name')return {type:'text',required:true};if(field.key==='floors')return {type:'number',min:0,step:1};if(field.key==='projectId')return {type:'number',min:1,step:1,required:true};return {type:'number',step:'any',min:['landArea','buildingArea','contractValue','constructionCost'].includes(field.key)?0:undefined};}
+function buildForm(){
+  $('formFields').innerHTML=INPUT_FIELDS.map(f=>{
+    const derived=f.derived;const field=derived?f:formInputFields.find(x=>x.key===f.key);if(!field)return '';
+    const unit=f.derived?` <span class="unit">(محسوبة)</span>`:f.type==='money'?` <span class="unit">(${f.unit})</span>`:f.type==='area'?` <span class="unit">(م²)</span>`:f.type==='percent'?` <span class="unit">(0–100٪)</span>`:'';
+    const attrs=derived?'type="text" readonly':(()=>{const c=inputConfig(f);return `type="${c.type}"${c.min!==undefined?` min="${c.min}"`:''}${c.max!==undefined?` max="${c.max}"`:''}${c.step?` step="${c.step}"`:''}${c.required?' required':''}`;})();
+    return `<div class="field"><label for="field_${f.key}">${esc(f.label)}${unit}</label><input id="field_${f.key}" name="${f.key}" ${attrs} ${derived?'aria-describedby="derivedHelp"':''}></div>`;
+  }).join('')+`<p id="derivedHelp" class="sr-only">تُحسب نسبة الإنجاز والأرباح ونسبة الأرباح من المدخلات المتاحة.</p>`;
+  ['contractValue','constructionCost','additionalDisclosure'].forEach(k=>$(`field_${k}`).addEventListener('input',updateFormDerived));
+  $('field_buildingArea').addEventListener('input',updateFormDerived);
+}
+function valuesFromForm(){const record={};for(const f of formInputFields){const el=$(`field_${f.key}`);record[f.key]=f.key==='name'?cleanName(el.value):asNumber(el.value);}return record;}
+function updateFormDerived(){const v=valuesFromForm();const d=derive(v);$('field_progress').value=d.progress===null?'—':pct(d.progress);$('field_profit').value=d.profit===null?'—':money(d.profit);$('field_profitMargin').value=d.profitMargin===null?'—':pct(d.profitMargin);}
+function openEditor(id=null){
+  state.editingId=id;
+  const p=id===null?{projectId:Math.max(0,...state.projects.map(x=>x.projectId))+1,name:'',landArea:null,floors:null,buildingArea:null,contractValue:null,constructionCost:null,progress:null,additionalDisclosure:null}:state.projects.find(x=>x.projectId===id);
+  if(!p)return;
+  $('editorTitle').textContent=id===null?'إضافة مشروع':'تعديل بيانات المشروع';$('deleteProject').hidden=id===null;$('formError').textContent='';
+  for(const f of formInputFields){const el=$(`field_${f.key}`);el.value=p[f.key]===null||p[f.key]===undefined?'':p[f.key];}
+  updateFormDerived();$('editorBackdrop').classList.add('open');document.body.style.overflow='hidden';$('field_projectId').focus();
+}
+function closeEditor(){$('editorBackdrop').classList.remove('open');document.body.style.overflow='';state.editingId=null;}
+function formValidation(record){
+  if(!Number.isInteger(record.projectId)||record.projectId<=0)return 'رقم المشروع مطلوب ويجب أن يكون عددًا صحيحًا موجبًا.';
+  if(!record.name)return 'اسم المشروع مطلوب.';
+  const duplicate=state.projects.some(p=>p.projectId===record.projectId&&p.projectId!==state.editingId);if(duplicate)return 'رقم المشروع مستخدم بالفعل. اختر رقمًا آخر.';
+  for(const f of formInputFields){const el=$(`field_${f.key}`);if(el.value.trim()!==''&&asNumber(el.value)===null&&f.key!=='name')return `أدخل رقمًا صالحًا في حقل «${f.label}».`;}
+  for(const k of ['landArea','buildingArea'])if(record[k]!==null&&record[k]<0)return 'المساحات لا يمكن أن تكون سالبة.';
+  if(record.floors!==null&&(!Number.isInteger(record.floors)||record.floors<0))return 'عدد الطوابق يجب أن يكون عددًا صحيحًا غير سالب.';
+  for(const k of ['contractValue','constructionCost'])if(record[k]!==null&&record[k]<0)return `${fieldLabel(k)} لا يمكن أن تكون سالبة.`;
+  return '';
+}
+function download(filename,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function xmlEscape(value){return String(value??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+function excelColumn(index){let name='';while(index>0){const rem=(index-1)%26;name=String.fromCharCode(65+rem)+name;index=Math.floor((index-1)/26);}return name;}
+function makeXlsxZip(files){
+  const encoder=new TextEncoder(),entries=[];let offset=0;
+  const crcTable=Array.from({length:256},(_,n)=>{let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);return c>>>0;});
+  const crc32=bytes=>{let c=0xFFFFFFFF;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+  const now=new Date(),dosTime=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),dosDate=((Math.max(1980,now.getFullYear())-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+  for(const [name,content] of Object.entries(files)){
+    const nameBytes=encoder.encode(name),data=encoder.encode(content),crc=crc32(data);
+    const local=new Uint8Array(30+nameBytes.length+data.length),lv=new DataView(local.buffer);
+    lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);lv.setUint16(8,0,true);lv.setUint16(10,dosTime,true);lv.setUint16(12,dosDate,true);lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);lv.setUint16(26,nameBytes.length,true);lv.setUint16(28,0,true);local.set(nameBytes,30);local.set(data,30+nameBytes.length);
+    entries.push({nameBytes,crc,size:data.length,offset,local});offset+=local.length;
+  }
+  const centralParts=entries.map(e=>{const part=new Uint8Array(46+e.nameBytes.length),v=new DataView(part.buffer);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0x0800,true);v.setUint16(10,0,true);v.setUint16(12,dosTime,true);v.setUint16(14,dosDate,true);v.setUint32(16,e.crc,true);v.setUint32(20,e.size,true);v.setUint32(24,e.size,true);v.setUint16(28,e.nameBytes.length,true);v.setUint16(30,0,true);v.setUint16(32,0,true);v.setUint16(34,0,true);v.setUint16(36,0,true);v.setUint32(38,0,true);v.setUint32(42,e.offset,true);part.set(e.nameBytes,46);return part;});
+  const centralSize=centralParts.reduce((n,p)=>n+p.length,0),end=new Uint8Array(22),ev=new DataView(end.buffer);ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);ev.setUint16(8,entries.length,true);ev.setUint16(10,entries.length,true);ev.setUint32(12,centralSize,true);ev.setUint32(16,offset,true);ev.setUint16(20,0,true);
+  return new Blob([...entries.map(e=>e.local),...centralParts,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function exportProjectRegister(){
+  const columns=[...TABLE_FIELDS,{key:'recordStatus',label:'اكتمال البيانات'}];
+  const projects=sorted(filteredProjects());
+  const values=[columns.map(f=>f.label+(f.unit?` (${f.unit})`:''))];
+  for(const p of projects){const d=derive(p),miss=missingFields(p);values.push(columns.map(f=>f.key==='recordStatus'?(miss.length?`ناقص · ${miss.length}`:'مكتمل'):d[f.key]??''));}
+  const lastCol=excelColumn(columns.length),lastRow=values.length;
+  const rows=values.map((row,r)=>{
+    const p=r>0?projects[r-1]:null,miss=p?missingFields(p):[],zebra=r>0&&r%2===0;
+    const cells=row.map((value,c)=>{
+      const field=columns[c],ref=`${excelColumn(c+1)}${r+1}`;
+      let style=0;
+      if(r>0){
+        if(field.key==='recordStatus')style=miss.length?11:10;
+        else if(field.key==='projectId')style=9;
+        else if(field.type==='percent')style=zebra?8:7;
+        else if(field.type==='money')style=zebra?6:5;
+        else if(field.type==='id'||field.type==='area'||field.type==='count')style=zebra?4:3;
+        else style=zebra?2:1;
+      }
+      if(value===null||value===undefined||value==='')return `<c r="${ref}" s="${style}"/>`;
+      if(typeof value==='number'&&Number.isFinite(value))return `<c r="${ref}" s="${style}"><v>${value}</v></c>`;
+      return `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(value)}</t></is></c>`;
+    }).join('');
+    return `<row r="${r+1}" ht="${r===0?28:21}" customHeight="1">${cells}</row>`;
+  }).join('');
+  const widths=columns.map((f,i)=>`<col min="${i+1}" max="${i+1}" width="${f.key==='name'?30:f.type==='money'||f.key==='totalContract'?21:f.key==='recordStatus'?17:f.key==='projectId'?12:15}" customWidth="1"/>`).join('');
+  const worksheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><tabColor rgb="FF187C78"/><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${lastCol}${lastRow}"/><sheetViews><sheetView workbookViewId="0" rightToLeft="1"><pane ySplit="1" topLeftCell="A2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="21"/><cols>${widths}</cols><sheetData>${rows}</sheetData><autoFilter ref="A1:${lastCol}${lastRow}"/><pageMargins left="0.25" right="0.25" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+  const files={
+    '[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+    '_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="سجل المشاريع" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
+    'xl/styles.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.##"/><numFmt numFmtId="165" formatCode="0.0&quot;%&quot;"/></numFmts><fonts count="5"><font><sz val="10"/><name val="Arial"/><family val="2"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Arial"/><family val="2"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="10"/><name val="Arial"/><family val="2"/></font><font><b/><color rgb="FF12635F"/><sz val="10"/><name val="Arial"/><family val="2"/></font><font><b/><color rgb="FF805C25"/><sz val="10"/><name val="Arial"/><family val="2"/></font></fonts><fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF187C78"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF0F6F5"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF12635F"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8F4F2"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF8F1E4"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFDAE2E5"/></left><right style="thin"><color rgb="FFDAE2E5"/></right><top style="thin"><color rgb="FFDAE2E5"/></top><bottom style="thin"><color rgb="FFDAE2E5"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellStyleXfs><cellXfs count="12"><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0"><alignment vertical="center"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0"><alignment vertical="center"/></xf><xf numFmtId="164" fontId="0" fillId="3" borderId="1" xfId="0"><alignment vertical="center"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0"><alignment vertical="center"/></xf><xf numFmtId="164" fontId="0" fillId="3" borderId="1" xfId="0"><alignment vertical="center"/></xf><xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0"><alignment vertical="center"/></xf><xf numFmtId="165" fontId="0" fillId="3" borderId="1" xfId="0"><alignment vertical="center"/></xf><xf numFmtId="1" fontId="2" fillId="4" borderId="1" xfId="0"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="3" fillId="5" borderId="1" xfId="0"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="4" fillId="6" borderId="1" xfId="0"><alignment horizontal="center" vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>', 
+    'xl/worksheets/sheet1.xml':worksheet
+  };
+  const blob=makeXlsxZip(files),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='سجل_المشاريع.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast(`تم تصدير ${fmt(projects.length,0)} مشروعًا إلى Excel.`);
+}
+function exportBackup(){const payload={format:'construction-project-portfolio-backup',version:1,exportedAt:new Date().toISOString(),projects:state.projects,originalSource:SOURCE_SNAPSHOT};download('نسخة_احتياطية_محفظة_المشاريع.json',JSON.stringify(payload,null,2),'application/json;charset=utf-8');toast('تم تنزيل النسخة الاحتياطية.');}
+function exportSource(){download('لقطة_المصدر_الأصلي_للمشاريع.json',JSON.stringify(SOURCE_SNAPSHOT,null,2),'application/json;charset=utf-8');toast('تم تنزيل لقطة المصدر الأصلية.');}
+async function importBackup(file){try{const text=await file.text();const data=JSON.parse(text);if(data.format!=='construction-project-portfolio-backup'||data.version!==1)throw new Error('صيغة النسخة غير معروفة أو غير مدعومة.');const projects=validatedProjects(data.projects);if(!confirm(`سيتم استبدال ${fmt(state.projects.length,0)} مشروعًا بـ ${fmt(projects.length,0)} مشروع من النسخة الاحتياطية. متابعة؟`))return;state.projects=projects;state.selectedId=projects[0]?.projectId??null;saveData();render();toast('تم استيراد النسخة وتحديث اللوحة.');}catch(err){alert(err.message||'تعذر استيراد الملف.')}finally{$('importFile').value='';}}
+function onSubmit(event){event.preventDefault();const record=valuesFromForm();const err=formValidation(record);if(err){$('formError').textContent=err;return;}$('formError').textContent='';const idx=state.projects.findIndex(p=>p.projectId===state.editingId);if(idx<0){record.sourceRow=null;state.projects.push(record);state.selectedId=record.projectId;}else{record.sourceRow=state.projects[idx].sourceRow;state.projects[idx]=record;state.selectedId=record.projectId;}saveData();closeEditor();render();toast(idx<0?'تمت إضافة المشروع.':'تم حفظ تعديلات المشروع.');}
+function deleteCurrent(){if(state.editingId===null)return;const p=state.projects.find(x=>x.projectId===state.editingId);if(!p)return;if(!confirm(`حذف المشروع «${p.name}»؟`))return;state.projects=state.projects.filter(x=>x.projectId!==state.editingId);state.selectedId=null;saveData();closeEditor();render();toast('تم حذف المشروع.');}
+function setup(){
+  buildForm();loadData();initTheme();state.sortKey='totalContract';state.sortDir=-1;
+  ['search','floorFilter','completeFilter','contractMin','contractMax'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+  $('clearFilters').addEventListener('click',()=>{$('search').value='';$('floorFilter').value='';$('completeFilter').value='';$('contractMin').value='';$('contractMax').value='';render();});
+  $('addBtn').addEventListener('click',()=>openEditor());$('exportProjectsBtn').addEventListener('click',exportProjectRegister);$('backupBtn').addEventListener('click',exportBackup);$('sourceDownload').addEventListener('click',exportSource);
+  $('themeToggle').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true));if(API_BASE_URL){$('logoutBtn').hidden=false;$('logoutBtn').addEventListener('click',goToTeamLogin);}
+  $('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',e=>{if(e.target.files?.[0])importBackup(e.target.files[0]);});
+  $('printBtn').addEventListener('click',()=>window.print());$('projectForm').addEventListener('submit',onSubmit);
+  $('closeEditor').addEventListener('click',closeEditor);$('cancelEditor').addEventListener('click',closeEditor);$('deleteProject').addEventListener('click',deleteCurrent);
+  $('editorBackdrop').addEventListener('click',e=>{if(e.target===$('editorBackdrop'))closeEditor();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEditor();});
+  renderSourceInfo();render();
+}
+
+const PORTFOLIO_CONFIG=window.PORTFOLIO_CONFIG||{};
+const API_BASE_URL=String(PORTFOLIO_CONFIG.apiBaseUrl||'').replace(/\/$/,'');
+function apiFetch(path,options={}){
+  const headers=new Headers(options.headers||{});
+  if(PORTFOLIO_CONFIG.publishableKey)headers.set('apikey',PORTFOLIO_CONFIG.publishableKey);
+  const token=localStorage.getItem('portfolio_team_token');
+  if(token)headers.set('Authorization',`Bearer ${token}`);
+  return fetch(`${API_BASE_URL}${path}`,{...options,headers,credentials:'omit'});
+}
+function goToTeamLogin(){localStorage.removeItem('portfolio_team_token');location.href=new URL('./login.html',location.href).href;}
+const SERVER_MODE = Boolean(API_BASE_URL) || location.protocol === 'http:' || location.protocol === 'https:';
+if(API_BASE_URL&&!localStorage.getItem('portfolio_team_token')&&!location.pathname.endsWith('/login.html'))goToTeamLogin();
+let serverRevision = -1;
+let remoteBusy = false;
+if(SERVER_MODE){
+  loadData=function(){state.projects=initialData();showSaved('جار الاتصال بخادم الفريق');};
+  saveData=function(){};
+  async function refreshRemote(){
+    if(remoteBusy||document.visibilityState==='hidden')return;
+    remoteBusy=true;
+    try{
+      const response=await apiFetch('/api/state',{cache:'no-store'});
+      if(response.status===401){goToTeamLogin();return;}
+      if(!response.ok)throw new Error('تعذر قراءة بيانات الفريق.');
+      const data=await response.json();
+      if(data.revision!==serverRevision){
+        const oldSelected=state.selectedId;
+        state.projects=data.projects.map(p=>({...p,name:cleanName(p.name),version:p.version??1}));
+        serverRevision=data.revision;
+        state.selectedId=state.projects.some(p=>p.projectId===oldSelected)?oldSelected:(state.projects[0]?.projectId??null);
+        render();showSaved('تمت مزامنة بيانات الفريق');
+      }
+    }catch(error){showSaved('تعذر الاتصال بالخادم · ستُعاد المحاولة');}
+    finally{remoteBusy=false;}
+  }
+  async function remoteError(response){
+    let payload={};try{payload=await response.json();}catch(error){}
+    if(response.status===401){goToTeamLogin();return 'انتهت الجلسة. سجّل الدخول مجددًا.';}
+    if(response.status===409)await refreshRemote();
+    return payload.error||'تعذر حفظ التغيير.';
+  }
+  onSubmit=async function(event){
+    event.preventDefault();const record=valuesFromForm();const error=formValidation(record);
+    if(error){$('formError').textContent=error;return;}$('formError').textContent='';
+    const existing=state.projects.find(p=>p.projectId===state.editingId);const isNew=!existing;
+    record.sourceRow=existing?.sourceRow??null;
+    const url=isNew?'/api/projects':`/api/projects/${encodeURIComponent(existing.projectId)}`;
+    const method=isNew?'POST':'PUT';const body={project:record};if(existing)body.expectedVersion=existing.version;
+    try{
+      const response=await apiFetch(url,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(!response.ok){$('formError').textContent=await remoteError(response);return;}
+      closeEditor();await refreshRemote();render();toast(isNew?'أُضيف المشروع إلى بيانات الفريق.':'حُفظ تعديل المشروع للفريق.');
+    }catch(error){$('formError').textContent='تعذر الاتصال بالخادم. بقي النموذج مفتوحًا؛ حاول الحفظ مجددًا.';}
+  };
+  deleteCurrent=async function(){
+    if(state.editingId===null)return;const project=state.projects.find(p=>p.projectId===state.editingId);if(!project)return;
+    if(!confirm(`حذف المشروع «${project.name}» من بيانات الفريق؟`))return;
+    try{
+      const response=await apiFetch(`/api/projects/${encodeURIComponent(project.projectId)}`,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({expectedVersion:project.version})});
+      if(!response.ok){alert(await remoteError(response));return;}
+      state.selectedId=null;closeEditor();await refreshRemote();render();toast('حُذف المشروع من بيانات الفريق.');
+    }catch(error){alert('تعذر الاتصال بالخادم. لم يُحذف المشروع.');}
+  };
+  importBackup=async function(file){
+    try{
+      const data=JSON.parse(await file.text());
+      if(data.format!=='construction-project-portfolio-backup'||data.version!==1)throw new Error('صيغة النسخة غير معروفة أو غير مدعومة.');
+      const projects=validatedProjects(data.projects);
+      if(!confirm(`سيتم استبدال بيانات الفريق الحالية بـ ${fmt(projects.length,0)} مشروع من النسخة الاحتياطية. متابعة؟`))return;
+      const response=await apiFetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({expectedRevision:serverRevision,projects})});
+      if(!response.ok)throw new Error(await remoteError(response));
+      await refreshRemote();toast('استُوردت النسخة وظهرت للفريق.');
+    }catch(error){alert(error.message||'تعذر استيراد الملف.');}
+    finally{$('importFile').value='';}
+  };
+  setup();
+  refreshRemote();
+  setInterval(refreshRemote,2500);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshRemote();});
+}else{
+  setup();
+}
+
+</script>
+</body>
+</html>

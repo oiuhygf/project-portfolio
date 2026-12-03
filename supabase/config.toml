@@ -1,0 +1,3 @@
+[functions.portfolio]
+# The function validates its own HMAC session token and the shared team code.
+verify_jwt = false
